@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "حساب Netatmo",
+        "description": "حساب تطبيق Netatmo أو BTicino (Home + Security). تصل تنبيهات الكاميرات عبر قناة الإشعارات في التطبيق: لا حاجة إلى webhook أو عنوان خارجي.",
+        "data": {
+          "username": "البريد الإلكتروني",
+          "password": "كلمة المرور"
+        }
+      },
+      "select_home": {
+        "title": "المنزل",
+        "description": "توجد كاميرات Netatmo في أكثر من منزل. اختر المنزل الذي تريد إضافته.",
+        "data": {
+          "home_id": "المنزل"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      "cannot_connect": "تعذّر الوصول إلى سحابة Netatmo.",
+      "unknown": "خطأ غير متوقع."
+    },
+    "abort": {
+      "no_cameras": "لا توجد كاميرا Netatmo في منازل هذا الحساب.",
+      "already_configured": "هذا المنزل مُعدّ بالفعل."
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "اكتشاف",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "human": "شخص",
+              "vehicle": "مركبة",
+              "animal": "حيوان",
+              "movement": "حركة",
+              "person": "شخص معروف"
+            }
+          }
+        }
+      },
+      "recording": {
+        "name": "تسجيل",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "recording_ended": "انتهى التسجيل",
+              "timelapse_ready": "الفاصل الزمني جاهز",
+              "timelapse_failed": "فشل الفاصل الزمني"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "آخر اكتشاف"
+      }
+    },
+    "switch": {
+      "monitoring": {
+        "name": "المراقبة"
+      },
+      "notifications_all_day": {
+        "name": "الإشعارات طوال اليوم",
+        "state_attributes": {
+          "only_when_nobody_home": {
+            "name": "فقط عندما لا يكون أحد في المنزل"
+          }
+        }
+      }
+    },
+    "select": {
+      "floodlight": {
+        "name": "الكشاف",
+        "state": {
+          "auto": "تلقائي",
+          "on": "تشغيل",
+          "off": "إيقاف"
+        }
+      },
+      "action_humans": {
+        "name": "اكتشاف الأشخاص",
+        "state": {
+          "ignore": "تجاهل",
+          "record": "تسجيل فقط",
+          "record_and_notify": "تسجيل وإشعار"
+        }
+      },
+      "action_vehicles": {
+        "name": "اكتشاف المركبات",
+        "state": {
+          "ignore": "تجاهل",
+          "record": "تسجيل فقط",
+          "record_and_notify": "تسجيل وإشعار"
+        }
+      },
+      "action_animals": {
+        "name": "اكتشاف الحيوانات",
+        "state": {
+          "ignore": "تجاهل",
+          "record": "تسجيل فقط",
+          "record_and_notify": "تسجيل وإشعار"
+        }
+      },
+      "action_movements": {
+        "name": "اكتشاف الحركات الأخرى",
+        "state": {
+          "ignore": "تجاهل",
+          "record": "تسجيل فقط",
+          "record_and_notify": "تسجيل وإشعار"
+        }
+      }
+    },
+    "sensor": {
+      "sd_card": {
+        "name": "حالة بطاقة SD",
+        "state": {
+          "missing": "غير موجودة",
+          "inserted": "مُدخلة",
+          "formatted": "مُهيّأة",
+          "ready": "جاهزة",
+          "defective": "معطوبة",
+          "incompatible": "غير متوافقة",
+          "full": "ممتلئة",
+          "unknown_code": "رمز غير معروف"
+        }
+      },
+      "power_supply": {
+        "name": "مصدر الطاقة",
+        "state": {
+          "insufficient": "غير كافٍ",
+          "correct": "سليم",
+          "unknown_code": "رمز غير معروف"
+        }
+      },
+      "wifi_strength": {
+        "name": "إشارة Wi-Fi"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "مباشر"
+      }
+    },
+    "time": {
+      "notifications_from": {
+        "name": "الإشعارات، من"
+      },
+      "notifications_to": {
+        "name": "الإشعارات، حتى"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "قراءة الإعدادات"
+      },
+      "timelapse": {
+        "name": "إنشاء فاصل زمني",
+        "state_attributes": {
+          "in_progress": {
+            "name": "قيد التنفيذ"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timelapse_ready_title": {
+      "message": "الفاصل الزمني جاهز"
+    },
+    "timelapse_ready": {
+      "message": "الفاصل الزمني لآخر 24 ساعة من **{camera}** جاهز ({size} ميغابايت).\n\nتجده في [الوسائط](/media-browser) ← Netatmo Cameras ← {camera} ← Timelapse."
+    },
+    "timelapse_failed_title": {
+      "message": "فشل الفاصل الزمني"
+    },
+    "timelapse_failed": {
+      "message": "لم تُرسل **{camera}** الفاصل الزمني: {error}.\n\nحاول مرة أخرى بعد بضع دقائق."
+    },
+    "timelapse_running": {
+      "message": "يجري بالفعل إنشاء فاصل زمني لهذه الكاميرا"
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Netatmo-account",
+        "description": "Het account van de Netatmo- of BTicino-app (Home + Security). De meldingen van de camera's komen via het pushkanaal van de app: geen webhook en geen extern adres nodig.",
+        "data": {
+          "username": "E-mail",
+          "password": "Wachtwoord"
+        }
+      },
+      "select_home": {
+        "title": "Woning",
+        "description": "Meerdere woningen hebben Netatmo-camera's. Kies de woning die je wilt toevoegen.",
+        "data": {
+          "home_id": "Woning"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Verkeerd e-mailadres of wachtwoord.",
+      "cannot_connect": "De Netatmo-cloud is niet bereikbaar.",
+      "unknown": "Onverwachte fout."
+    },
+    "abort": {
+      "no_cameras": "Geen Netatmo-camera in de woningen van dit account.",
+      "already_configured": "Deze woning is al ingesteld."
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "Detectie",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "human": "Persoon",
+              "vehicle": "Voertuig",
+              "animal": "Dier",
+              "movement": "Beweging",
+              "person": "Bekende persoon"
+            }
+          }
+        }
+      },
+      "recording": {
+        "name": "Opname",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "recording_ended": "Opname beëindigd",
+              "timelapse_ready": "Timelapse klaar",
+              "timelapse_failed": "Timelapse mislukt"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "Laatste detectie"
+      }
+    },
+    "switch": {
+      "monitoring": {
+        "name": "Bewaking"
+      },
+      "notifications_all_day": {
+        "name": "Meldingen de hele dag",
+        "state_attributes": {
+          "only_when_nobody_home": {
+            "name": "Alleen als er niemand thuis is"
+          }
+        }
+      }
+    },
+    "select": {
+      "floodlight": {
+        "name": "Schijnwerper",
+        "state": {
+          "auto": "Automatisch",
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "action_humans": {
+        "name": "Detectie van personen",
+        "state": {
+          "ignore": "Negeren",
+          "record": "Alleen opnemen",
+          "record_and_notify": "Opnemen en melden"
+        }
+      },
+      "action_vehicles": {
+        "name": "Detectie van voertuigen",
+        "state": {
+          "ignore": "Negeren",
+          "record": "Alleen opnemen",
+          "record_and_notify": "Opnemen en melden"
+        }
+      },
+      "action_animals": {
+        "name": "Detectie van dieren",
+        "state": {
+          "ignore": "Negeren",
+          "record": "Alleen opnemen",
+          "record_and_notify": "Opnemen en melden"
+        }
+      },
+      "action_movements": {
+        "name": "Detectie van andere bewegingen",
+        "state": {
+          "ignore": "Negeren",
+          "record": "Alleen opnemen",
+          "record_and_notify": "Opnemen en melden"
+        }
+      }
+    },
+    "sensor": {
+      "sd_card": {
+        "name": "Status van de SD-kaart",
+        "state": {
+          "missing": "Ontbreekt",
+          "inserted": "Geplaatst",
+          "formatted": "Geformatteerd",
+          "ready": "Klaar",
+          "defective": "Defect",
+          "incompatible": "Niet compatibel",
+          "full": "Vol",
+          "unknown_code": "Onbekende code"
+        }
+      },
+      "power_supply": {
+        "name": "Voeding",
+        "state": {
+          "insufficient": "Onvoldoende",
+          "correct": "Correct",
+          "unknown_code": "Onbekende code"
+        }
+      },
+      "wifi_strength": {
+        "name": "Wifi-signaal"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "Live"
+      }
+    },
+    "time": {
+      "notifications_from": {
+        "name": "Meldingen, vanaf"
+      },
+      "notifications_to": {
+        "name": "Meldingen, tot"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Instellingen ophalen"
+      },
+      "timelapse": {
+        "name": "Timelapse maken",
+        "state_attributes": {
+          "in_progress": {
+            "name": "Bezig"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timelapse_ready_title": {
+      "message": "Timelapse klaar"
+    },
+    "timelapse_ready": {
+      "message": "De timelapse van de laatste 24 uur van **{camera}** is klaar ({size} MB).\n\nJe vindt hem in [Media](/media-browser) → Netatmo Cameras → {camera} → Timelapse."
+    },
+    "timelapse_failed_title": {
+      "message": "Timelapse mislukt"
+    },
+    "timelapse_failed": {
+      "message": "**{camera}** heeft de timelapse niet geleverd: {error}.\n\nProbeer het over een paar minuten opnieuw."
+    },
+    "timelapse_running": {
+      "message": "Er wordt al een timelapse van deze camera gemaakt"
+    }
+  }
+}

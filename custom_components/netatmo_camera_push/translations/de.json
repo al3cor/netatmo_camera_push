@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Netatmo-Konto",
+        "description": "Das Konto der Netatmo- oder BTicino-App (Home + Security). Die Meldungen der Kameras kommen über den Push-Kanal der App: kein Webhook und keine externe URL nötig.",
+        "data": {
+          "username": "E-Mail",
+          "password": "Passwort"
+        }
+      },
+      "select_home": {
+        "title": "Zuhause",
+        "description": "Mehrere Zuhause haben Netatmo-Kameras. Wähle das, das hinzugefügt werden soll.",
+        "data": {
+          "home_id": "Zuhause"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Falsche E-Mail oder falsches Passwort.",
+      "cannot_connect": "Die Netatmo-Cloud ist nicht erreichbar.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "no_cameras": "Keine Netatmo-Kamera in den Zuhause dieses Kontos.",
+      "already_configured": "Dieses Zuhause ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "Erkennung",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "human": "Person",
+              "vehicle": "Fahrzeug",
+              "animal": "Tier",
+              "movement": "Bewegung",
+              "person": "Bekannte Person"
+            }
+          }
+        }
+      },
+      "recording": {
+        "name": "Aufnahme",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "recording_ended": "Aufnahme beendet",
+              "timelapse_ready": "Zeitraffer fertig",
+              "timelapse_failed": "Zeitraffer fehlgeschlagen"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "Letzte Erkennung"
+      }
+    },
+    "switch": {
+      "monitoring": {
+        "name": "Überwachung"
+      },
+      "notifications_all_day": {
+        "name": "Benachrichtigungen ganztägig",
+        "state_attributes": {
+          "only_when_nobody_home": {
+            "name": "Nur wenn niemand zu Hause ist"
+          }
+        }
+      }
+    },
+    "select": {
+      "floodlight": {
+        "name": "Flutlicht",
+        "state": {
+          "auto": "Automatisch",
+          "on": "Ein",
+          "off": "Aus"
+        }
+      },
+      "action_humans": {
+        "name": "Personenerkennung",
+        "state": {
+          "ignore": "Ignorieren",
+          "record": "Nur aufnehmen",
+          "record_and_notify": "Aufnehmen und benachrichtigen"
+        }
+      },
+      "action_vehicles": {
+        "name": "Fahrzeugerkennung",
+        "state": {
+          "ignore": "Ignorieren",
+          "record": "Nur aufnehmen",
+          "record_and_notify": "Aufnehmen und benachrichtigen"
+        }
+      },
+      "action_animals": {
+        "name": "Tiererkennung",
+        "state": {
+          "ignore": "Ignorieren",
+          "record": "Nur aufnehmen",
+          "record_and_notify": "Aufnehmen und benachrichtigen"
+        }
+      },
+      "action_movements": {
+        "name": "Erkennung anderer Bewegungen",
+        "state": {
+          "ignore": "Ignorieren",
+          "record": "Nur aufnehmen",
+          "record_and_notify": "Aufnehmen und benachrichtigen"
+        }
+      }
+    },
+    "sensor": {
+      "sd_card": {
+        "name": "Status der SD-Karte",
+        "state": {
+          "missing": "Fehlt",
+          "inserted": "Eingelegt",
+          "formatted": "Formatiert",
+          "ready": "Bereit",
+          "defective": "Defekt",
+          "incompatible": "Nicht kompatibel",
+          "full": "Voll",
+          "unknown_code": "Unbekannter Code"
+        }
+      },
+      "power_supply": {
+        "name": "Stromversorgung",
+        "state": {
+          "insufficient": "Unzureichend",
+          "correct": "In Ordnung",
+          "unknown_code": "Unbekannter Code"
+        }
+      },
+      "wifi_strength": {
+        "name": "WLAN-Signal"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "Live"
+      }
+    },
+    "time": {
+      "notifications_from": {
+        "name": "Benachrichtigungen, ab"
+      },
+      "notifications_to": {
+        "name": "Benachrichtigungen, bis"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Einstellungen abrufen"
+      },
+      "timelapse": {
+        "name": "Zeitraffer erstellen",
+        "state_attributes": {
+          "in_progress": {
+            "name": "Läuft"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timelapse_ready_title": {
+      "message": "Zeitraffer fertig"
+    },
+    "timelapse_ready": {
+      "message": "Der Zeitraffer der letzten 24 Stunden von **{camera}** ist fertig ({size} MB).\n\nDu findest ihn unter [Medien](/media-browser) → Netatmo Cameras → {camera} → Timelapse."
+    },
+    "timelapse_failed_title": {
+      "message": "Zeitraffer fehlgeschlagen"
+    },
+    "timelapse_failed": {
+      "message": "**{camera}** hat den Zeitraffer nicht geliefert: {error}.\n\nVersuche es in ein paar Minuten erneut."
+    },
+    "timelapse_running": {
+      "message": "Für diese Kamera wird bereits ein Zeitraffer erstellt"
+    }
+  }
+}

@@ -11,7 +11,9 @@ Netatmo account.
 
 > [!NOTE]
 > Not an official Netatmo product. Tested on a **Smart Outdoor Camera (Presence, NOC)**; the indoor cameras
-> (Welcome, Smart Indoor Camera) are recognised but not tested yet. Languages: English, Italian.
+> (Welcome, Smart Indoor Camera) are recognised but not tested yet. Languages: the 15 of the BTicino intercom
+> integration (English, Italian, German, French, Spanish, Portuguese, Dutch, Polish, Romanian, Russian, Arabic, Hindi,
+> Japanese, Simplified and Traditional Chinese).
 
 ## What you get (one device per camera)
 
@@ -47,6 +49,10 @@ account owner at each password login.
 `pybticino` with the Classe 300 EOS work of [fedem95](https://github.com/fedem95/pybticino) (branch `eos-fcm-main`),
 installed by Home Assistant from GitHub, pinned to the tested commit: the same library as the
 [BTicino intercom integration](https://github.com/al3cor/bticino_intercom) of this account.
+
+## Problems and ideas
+[Open an issue](https://github.com/al3cor/netatmo_camera_push/issues/new/choose) with the camera model, the versions
+and a debug log (the form asks for them). Tested on a Presence (NOC): reports from other cameras are welcome.
 
 ## Credits
 - [pybticino](https://github.com/k-the-hidden-hero/pybticino) by k-the-hidden-hero (MIT), with the work of

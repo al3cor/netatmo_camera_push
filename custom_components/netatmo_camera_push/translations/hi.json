@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Netatmo खाता",
+        "description": "Netatmo या BTicino ऐप (Home + Security) का खाता। कैमरों के अलर्ट ऐप के पुश चैनल से आते हैं: कोई वेबहुक या बाहरी पता ज़रूरी नहीं।",
+        "data": {
+          "username": "ईमेल",
+          "password": "पासवर्ड"
+        }
+      },
+      "select_home": {
+        "title": "घर",
+        "description": "एक से ज़्यादा घरों में Netatmo कैमरे हैं। जोड़ने के लिए एक चुनें।",
+        "data": {
+          "home_id": "घर"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "ग़लत ईमेल या पासवर्ड।",
+      "cannot_connect": "Netatmo क्लाउड से संपर्क नहीं हो सका।",
+      "unknown": "अनपेक्षित त्रुटि।"
+    },
+    "abort": {
+      "no_cameras": "इस खाते के घरों में कोई Netatmo कैमरा नहीं है।",
+      "already_configured": "यह घर पहले से सेट है।"
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "पहचान",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "human": "व्यक्ति",
+              "vehicle": "वाहन",
+              "animal": "जानवर",
+              "movement": "हलचल",
+              "person": "परिचित व्यक्ति"
+            }
+          }
+        }
+      },
+      "recording": {
+        "name": "रिकॉर्डिंग",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "recording_ended": "रिकॉर्डिंग समाप्त",
+              "timelapse_ready": "टाइमलैप्स तैयार",
+              "timelapse_failed": "टाइमलैप्स विफल"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "अंतिम पहचान"
+      }
+    },
+    "switch": {
+      "monitoring": {
+        "name": "निगरानी"
+      },
+      "notifications_all_day": {
+        "name": "पूरे दिन सूचनाएँ",
+        "state_attributes": {
+          "only_when_nobody_home": {
+            "name": "केवल जब घर पर कोई न हो"
+          }
+        }
+      }
+    },
+    "select": {
+      "floodlight": {
+        "name": "फ़्लडलाइट",
+        "state": {
+          "auto": "स्वचालित",
+          "on": "चालू",
+          "off": "बंद"
+        }
+      },
+      "action_humans": {
+        "name": "व्यक्तियों की पहचान",
+        "state": {
+          "ignore": "अनदेखा करें",
+          "record": "केवल रिकॉर्ड करें",
+          "record_and_notify": "रिकॉर्ड करें और सूचित करें"
+        }
+      },
+      "action_vehicles": {
+        "name": "वाहनों की पहचान",
+        "state": {
+          "ignore": "अनदेखा करें",
+          "record": "केवल रिकॉर्ड करें",
+          "record_and_notify": "रिकॉर्ड करें और सूचित करें"
+        }
+      },
+      "action_animals": {
+        "name": "जानवरों की पहचान",
+        "state": {
+          "ignore": "अनदेखा करें",
+          "record": "केवल रिकॉर्ड करें",
+          "record_and_notify": "रिकॉर्ड करें और सूचित करें"
+        }
+      },
+      "action_movements": {
+        "name": "अन्य हलचल की पहचान",
+        "state": {
+          "ignore": "अनदेखा करें",
+          "record": "केवल रिकॉर्ड करें",
+          "record_and_notify": "रिकॉर्ड करें और सूचित करें"
+        }
+      }
+    },
+    "sensor": {
+      "sd_card": {
+        "name": "SD कार्ड की स्थिति",
+        "state": {
+          "missing": "मौजूद नहीं",
+          "inserted": "लगा हुआ",
+          "formatted": "फ़ॉर्मैट किया हुआ",
+          "ready": "तैयार",
+          "defective": "ख़राब",
+          "incompatible": "असंगत",
+          "full": "भरा हुआ",
+          "unknown_code": "अज्ञात कोड"
+        }
+      },
+      "power_supply": {
+        "name": "बिजली आपूर्ति",
+        "state": {
+          "insufficient": "अपर्याप्त",
+          "correct": "सही",
+          "unknown_code": "अज्ञात कोड"
+        }
+      },
+      "wifi_strength": {
+        "name": "Wi-Fi सिग्नल"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "लाइव"
+      }
+    },
+    "time": {
+      "notifications_from": {
+        "name": "सूचनाएँ, से"
+      },
+      "notifications_to": {
+        "name": "सूचनाएँ, तक"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "सेटिंग्स पढ़ें"
+      },
+      "timelapse": {
+        "name": "टाइमलैप्स बनाएँ",
+        "state_attributes": {
+          "in_progress": {
+            "name": "जारी"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timelapse_ready_title": {
+      "message": "टाइमलैप्स तैयार"
+    },
+    "timelapse_ready": {
+      "message": "**{camera}** के पिछले 24 घंटों का टाइमलैप्स तैयार है ({size} MB)।\n\nइसे [मीडिया](/media-browser) → Netatmo Cameras → {camera} → Timelapse में खोलें।"
+    },
+    "timelapse_failed_title": {
+      "message": "टाइमलैप्स विफल"
+    },
+    "timelapse_failed": {
+      "message": "**{camera}** ने टाइमलैप्स नहीं दिया: {error}।\n\nकुछ मिनट बाद फिर कोशिश करें।"
+    },
+    "timelapse_running": {
+      "message": "इस कैमरे का टाइमलैप्स पहले से बन रहा है"
+    }
+  }
+}

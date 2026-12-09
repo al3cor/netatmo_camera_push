@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Netatmo 账户",
+        "description": "Netatmo 或 BTicino 应用(Home + Security)的账户。摄像头的提醒通过应用的推送通道到达:无需 Webhook,也无需外部地址。",
+        "data": {
+          "username": "电子邮件",
+          "password": "密码"
+        }
+      },
+      "select_home": {
+        "title": "家",
+        "description": "多个家中有 Netatmo 摄像头。请选择要添加的家。",
+        "data": {
+          "home_id": "家"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "电子邮件或密码错误。",
+      "cannot_connect": "无法连接 Netatmo 云。",
+      "unknown": "意外错误。"
+    },
+    "abort": {
+      "no_cameras": "此账户的家中没有 Netatmo 摄像头。",
+      "already_configured": "此家已配置。"
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "检测",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "human": "人",
+              "vehicle": "车辆",
+              "animal": "动物",
+              "movement": "移动",
+              "person": "已知人员"
+            }
+          }
+        }
+      },
+      "recording": {
+        "name": "录像",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "recording_ended": "录像结束",
+              "timelapse_ready": "延时视频已就绪",
+              "timelapse_failed": "延时视频失败"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "最近检测"
+      }
+    },
+    "switch": {
+      "monitoring": {
+        "name": "监控"
+      },
+      "notifications_all_day": {
+        "name": "全天通知",
+        "state_attributes": {
+          "only_when_nobody_home": {
+            "name": "仅在家中无人时"
+          }
+        }
+      }
+    },
+    "select": {
+      "floodlight": {
+        "name": "泛光灯",
+        "state": {
+          "auto": "自动",
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "action_humans": {
+        "name": "人员检测",
+        "state": {
+          "ignore": "忽略",
+          "record": "仅录像",
+          "record_and_notify": "录像并通知"
+        }
+      },
+      "action_vehicles": {
+        "name": "车辆检测",
+        "state": {
+          "ignore": "忽略",
+          "record": "仅录像",
+          "record_and_notify": "录像并通知"
+        }
+      },
+      "action_animals": {
+        "name": "动物检测",
+        "state": {
+          "ignore": "忽略",
+          "record": "仅录像",
+          "record_and_notify": "录像并通知"
+        }
+      },
+      "action_movements": {
+        "name": "其他移动检测",
+        "state": {
+          "ignore": "忽略",
+          "record": "仅录像",
+          "record_and_notify": "录像并通知"
+        }
+      }
+    },
+    "sensor": {
+      "sd_card": {
+        "name": "SD 卡状态",
+        "state": {
+          "missing": "缺失",
+          "inserted": "已插入",
+          "formatted": "已格式化",
+          "ready": "就绪",
+          "defective": "损坏",
+          "incompatible": "不兼容",
+          "full": "已满",
+          "unknown_code": "未知代码"
+        }
+      },
+      "power_supply": {
+        "name": "电源",
+        "state": {
+          "insufficient": "不足",
+          "correct": "正常",
+          "unknown_code": "未知代码"
+        }
+      },
+      "wifi_strength": {
+        "name": "Wi-Fi 信号"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "实时"
+      }
+    },
+    "time": {
+      "notifications_from": {
+        "name": "通知开始"
+      },
+      "notifications_to": {
+        "name": "通知结束"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "读取设置"
+      },
+      "timelapse": {
+        "name": "生成延时视频",
+        "state_attributes": {
+          "in_progress": {
+            "name": "进行中"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timelapse_ready_title": {
+      "message": "延时视频已就绪"
+    },
+    "timelapse_ready": {
+      "message": "**{camera}** 最近 24 小时的延时视频已就绪({size} MB)。\n\n可在 [媒体](/media-browser) → Netatmo Cameras → {camera} → Timelapse 中打开。"
+    },
+    "timelapse_failed_title": {
+      "message": "延时视频失败"
+    },
+    "timelapse_failed": {
+      "message": "**{camera}** 未提供延时视频:{error}。\n\n请几分钟后重试。"
+    },
+    "timelapse_running": {
+      "message": "此摄像头的延时视频正在生成"
+    }
+  }
+}

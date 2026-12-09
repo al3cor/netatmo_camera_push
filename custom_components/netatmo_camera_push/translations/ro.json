@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cont Netatmo",
+        "description": "Contul aplicației Netatmo sau BTicino (Home + Security). Alertele camerelor sosesc prin canalul push al aplicației: nu este nevoie de webhook sau de adresă externă.",
+        "data": {
+          "username": "E-mail",
+          "password": "Parolă"
+        }
+      },
+      "select_home": {
+        "title": "Casă",
+        "description": "Mai multe case au camere Netatmo. Alege casa de adăugat.",
+        "data": {
+          "home_id": "Casă"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-mail sau parolă greșite.",
+      "cannot_connect": "Cloudul Netatmo nu poate fi contactat.",
+      "unknown": "Eroare neașteptată."
+    },
+    "abort": {
+      "no_cameras": "Nicio cameră Netatmo în casele acestui cont.",
+      "already_configured": "Această casă este deja configurată."
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "Detectare",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "human": "Persoană",
+              "vehicle": "Vehicul",
+              "animal": "Animal",
+              "movement": "Mișcare",
+              "person": "Persoană cunoscută"
+            }
+          }
+        }
+      },
+      "recording": {
+        "name": "Înregistrare",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "recording_ended": "Înregistrare încheiată",
+              "timelapse_ready": "Timelapse gata",
+              "timelapse_failed": "Timelapse eșuat"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "Ultima detectare"
+      }
+    },
+    "switch": {
+      "monitoring": {
+        "name": "Supraveghere"
+      },
+      "notifications_all_day": {
+        "name": "Notificări toată ziua",
+        "state_attributes": {
+          "only_when_nobody_home": {
+            "name": "Doar când nu este nimeni acasă"
+          }
+        }
+      }
+    },
+    "select": {
+      "floodlight": {
+        "name": "Proiector",
+        "state": {
+          "auto": "Automat",
+          "on": "Pornit",
+          "off": "Oprit"
+        }
+      },
+      "action_humans": {
+        "name": "Detectarea persoanelor",
+        "state": {
+          "ignore": "Ignoră",
+          "record": "Doar înregistrează",
+          "record_and_notify": "Înregistrează și anunță"
+        }
+      },
+      "action_vehicles": {
+        "name": "Detectarea vehiculelor",
+        "state": {
+          "ignore": "Ignoră",
+          "record": "Doar înregistrează",
+          "record_and_notify": "Înregistrează și anunță"
+        }
+      },
+      "action_animals": {
+        "name": "Detectarea animalelor",
+        "state": {
+          "ignore": "Ignoră",
+          "record": "Doar înregistrează",
+          "record_and_notify": "Înregistrează și anunță"
+        }
+      },
+      "action_movements": {
+        "name": "Detectarea altor mișcări",
+        "state": {
+          "ignore": "Ignoră",
+          "record": "Doar înregistrează",
+          "record_and_notify": "Înregistrează și anunță"
+        }
+      }
+    },
+    "sensor": {
+      "sd_card": {
+        "name": "Starea cardului SD",
+        "state": {
+          "missing": "Lipsă",
+          "inserted": "Introdus",
+          "formatted": "Formatat",
+          "ready": "Pregătit",
+          "defective": "Defect",
+          "incompatible": "Incompatibil",
+          "full": "Plin",
+          "unknown_code": "Cod necunoscut"
+        }
+      },
+      "power_supply": {
+        "name": "Alimentare",
+        "state": {
+          "insufficient": "Insuficientă",
+          "correct": "Corectă",
+          "unknown_code": "Cod necunoscut"
+        }
+      },
+      "wifi_strength": {
+        "name": "Semnal Wi-Fi"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "Live"
+      }
+    },
+    "time": {
+      "notifications_from": {
+        "name": "Notificări, de la"
+      },
+      "notifications_to": {
+        "name": "Notificări, până la"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Citește setările"
+      },
+      "timelapse": {
+        "name": "Creează timelapse",
+        "state_attributes": {
+          "in_progress": {
+            "name": "În curs"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timelapse_ready_title": {
+      "message": "Timelapse gata"
+    },
+    "timelapse_ready": {
+      "message": "Timelapse-ul ultimelor 24 de ore al **{camera}** este gata ({size} MB).\n\nÎl găsești în [Media](/media-browser) → Netatmo Cameras → {camera} → Timelapse."
+    },
+    "timelapse_failed_title": {
+      "message": "Timelapse eșuat"
+    },
+    "timelapse_failed": {
+      "message": "**{camera}** nu a furnizat timelapse-ul: {error}.\n\nÎncearcă din nou peste câteva minute."
+    },
+    "timelapse_running": {
+      "message": "Se creează deja un timelapse pentru această cameră"
+    }
+  }
+}

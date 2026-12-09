@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Netatmo 帳戶",
+        "description": "Netatmo 或 BTicino 應用程式(Home + Security)的帳戶。攝影機的提醒透過應用程式的推播通道送達:不需要 Webhook,也不需要外部位址。",
+        "data": {
+          "username": "電子郵件",
+          "password": "密碼"
+        }
+      },
+      "select_home": {
+        "title": "家",
+        "description": "多個家中有 Netatmo 攝影機。請選擇要新增的家。",
+        "data": {
+          "home_id": "家"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "電子郵件或密碼錯誤。",
+      "cannot_connect": "無法連線 Netatmo 雲端。",
+      "unknown": "未預期的錯誤。"
+    },
+    "abort": {
+      "no_cameras": "此帳戶的家中沒有 Netatmo 攝影機。",
+      "already_configured": "此家已設定。"
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "偵測",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "human": "人",
+              "vehicle": "車輛",
+              "animal": "動物",
+              "movement": "移動",
+              "person": "已知人員"
+            }
+          }
+        }
+      },
+      "recording": {
+        "name": "錄影",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "recording_ended": "錄影結束",
+              "timelapse_ready": "縮時影片已就緒",
+              "timelapse_failed": "縮時影片失敗"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "最近偵測"
+      }
+    },
+    "switch": {
+      "monitoring": {
+        "name": "監控"
+      },
+      "notifications_all_day": {
+        "name": "全天通知",
+        "state_attributes": {
+          "only_when_nobody_home": {
+            "name": "僅在家中無人時"
+          }
+        }
+      }
+    },
+    "select": {
+      "floodlight": {
+        "name": "投光燈",
+        "state": {
+          "auto": "自動",
+          "on": "開",
+          "off": "關"
+        }
+      },
+      "action_humans": {
+        "name": "人員偵測",
+        "state": {
+          "ignore": "忽略",
+          "record": "僅錄影",
+          "record_and_notify": "錄影並通知"
+        }
+      },
+      "action_vehicles": {
+        "name": "車輛偵測",
+        "state": {
+          "ignore": "忽略",
+          "record": "僅錄影",
+          "record_and_notify": "錄影並通知"
+        }
+      },
+      "action_animals": {
+        "name": "動物偵測",
+        "state": {
+          "ignore": "忽略",
+          "record": "僅錄影",
+          "record_and_notify": "錄影並通知"
+        }
+      },
+      "action_movements": {
+        "name": "其他移動偵測",
+        "state": {
+          "ignore": "忽略",
+          "record": "僅錄影",
+          "record_and_notify": "錄影並通知"
+        }
+      }
+    },
+    "sensor": {
+      "sd_card": {
+        "name": "SD 卡狀態",
+        "state": {
+          "missing": "缺少",
+          "inserted": "已插入",
+          "formatted": "已格式化",
+          "ready": "就緒",
+          "defective": "損壞",
+          "incompatible": "不相容",
+          "full": "已滿",
+          "unknown_code": "未知代碼"
+        }
+      },
+      "power_supply": {
+        "name": "電源",
+        "state": {
+          "insufficient": "不足",
+          "correct": "正常",
+          "unknown_code": "未知代碼"
+        }
+      },
+      "wifi_strength": {
+        "name": "Wi-Fi 訊號"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "即時"
+      }
+    },
+    "time": {
+      "notifications_from": {
+        "name": "通知開始"
+      },
+      "notifications_to": {
+        "name": "通知結束"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "讀取設定"
+      },
+      "timelapse": {
+        "name": "製作縮時影片",
+        "state_attributes": {
+          "in_progress": {
+            "name": "進行中"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timelapse_ready_title": {
+      "message": "縮時影片已就緒"
+    },
+    "timelapse_ready": {
+      "message": "**{camera}** 最近 24 小時的縮時影片已就緒({size} MB)。\n\n可在 [媒體](/media-browser) → Netatmo Cameras → {camera} → Timelapse 中開啟。"
+    },
+    "timelapse_failed_title": {
+      "message": "縮時影片失敗"
+    },
+    "timelapse_failed": {
+      "message": "**{camera}** 未提供縮時影片:{error}。\n\n請幾分鐘後再試。"
+    },
+    "timelapse_running": {
+      "message": "此攝影機的縮時影片正在製作中"
+    }
+  }
+}

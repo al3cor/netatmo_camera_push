@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Учётная запись Netatmo",
+        "description": "Учётная запись приложения Netatmo или BTicino (Home + Security). Оповещения камер приходят через push-канал приложения: веб-хук и внешний адрес не нужны.",
+        "data": {
+          "username": "Эл. почта",
+          "password": "Пароль"
+        }
+      },
+      "select_home": {
+        "title": "Дом",
+        "description": "Камеры Netatmo есть в нескольких домах. Выберите дом для добавления.",
+        "data": {
+          "home_id": "Дом"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Неверная эл. почта или пароль.",
+      "cannot_connect": "Не удалось связаться с облаком Netatmo.",
+      "unknown": "Непредвиденная ошибка."
+    },
+    "abort": {
+      "no_cameras": "В домах этой учётной записи нет камер Netatmo.",
+      "already_configured": "Этот дом уже настроен."
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "Обнаружение",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "human": "Человек",
+              "vehicle": "Транспорт",
+              "animal": "Животное",
+              "movement": "Движение",
+              "person": "Знакомый человек"
+            }
+          }
+        }
+      },
+      "recording": {
+        "name": "Запись",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "recording_ended": "Запись завершена",
+              "timelapse_ready": "Таймлапс готов",
+              "timelapse_failed": "Ошибка таймлапса"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "Последнее обнаружение"
+      }
+    },
+    "switch": {
+      "monitoring": {
+        "name": "Наблюдение"
+      },
+      "notifications_all_day": {
+        "name": "Уведомления весь день",
+        "state_attributes": {
+          "only_when_nobody_home": {
+            "name": "Только когда никого нет дома"
+          }
+        }
+      }
+    },
+    "select": {
+      "floodlight": {
+        "name": "Прожектор",
+        "state": {
+          "auto": "Автоматически",
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "action_humans": {
+        "name": "Обнаружение людей",
+        "state": {
+          "ignore": "Игнорировать",
+          "record": "Только запись",
+          "record_and_notify": "Записывать и уведомлять"
+        }
+      },
+      "action_vehicles": {
+        "name": "Обнаружение транспорта",
+        "state": {
+          "ignore": "Игнорировать",
+          "record": "Только запись",
+          "record_and_notify": "Записывать и уведомлять"
+        }
+      },
+      "action_animals": {
+        "name": "Обнаружение животных",
+        "state": {
+          "ignore": "Игнорировать",
+          "record": "Только запись",
+          "record_and_notify": "Записывать и уведомлять"
+        }
+      },
+      "action_movements": {
+        "name": "Обнаружение другого движения",
+        "state": {
+          "ignore": "Игнорировать",
+          "record": "Только запись",
+          "record_and_notify": "Записывать и уведомлять"
+        }
+      }
+    },
+    "sensor": {
+      "sd_card": {
+        "name": "Состояние SD-карты",
+        "state": {
+          "missing": "Отсутствует",
+          "inserted": "Вставлена",
+          "formatted": "Отформатирована",
+          "ready": "Готова",
+          "defective": "Неисправна",
+          "incompatible": "Несовместима",
+          "full": "Заполнена",
+          "unknown_code": "Неизвестный код"
+        }
+      },
+      "power_supply": {
+        "name": "Питание",
+        "state": {
+          "insufficient": "Недостаточное",
+          "correct": "Нормальное",
+          "unknown_code": "Неизвестный код"
+        }
+      },
+      "wifi_strength": {
+        "name": "Сигнал Wi-Fi"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "Прямой эфир"
+      }
+    },
+    "time": {
+      "notifications_from": {
+        "name": "Уведомления, с"
+      },
+      "notifications_to": {
+        "name": "Уведомления, до"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Прочитать настройки"
+      },
+      "timelapse": {
+        "name": "Создать таймлапс",
+        "state_attributes": {
+          "in_progress": {
+            "name": "Выполняется"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timelapse_ready_title": {
+      "message": "Таймлапс готов"
+    },
+    "timelapse_ready": {
+      "message": "Таймлапс за последние 24 часа камеры **{camera}** готов ({size} МБ).\n\nОн находится в [Медиа](/media-browser) → Netatmo Cameras → {camera} → Timelapse."
+    },
+    "timelapse_failed_title": {
+      "message": "Ошибка таймлапса"
+    },
+    "timelapse_failed": {
+      "message": "**{camera}** не передала таймлапс: {error}.\n\nПовторите через несколько минут."
+    },
+    "timelapse_running": {
+      "message": "Таймлапс этой камеры уже создаётся"
+    }
+  }
+}

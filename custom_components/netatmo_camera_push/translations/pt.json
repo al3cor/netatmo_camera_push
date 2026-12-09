@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conta Netatmo",
+        "description": "A conta da app Netatmo ou BTicino (Home + Security). Os alertas das câmaras chegam pelo canal push da app: não é preciso webhook nem endereço externo.",
+        "data": {
+          "username": "E-mail",
+          "password": "Palavra-passe"
+        }
+      },
+      "select_home": {
+        "title": "Casa",
+        "description": "Várias casas têm câmaras Netatmo. Escolha a que quer adicionar.",
+        "data": {
+          "home_id": "Casa"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-mail ou palavra-passe incorretos.",
+      "cannot_connect": "Não foi possível contactar a cloud da Netatmo.",
+      "unknown": "Erro inesperado."
+    },
+    "abort": {
+      "no_cameras": "Nenhuma câmara Netatmo nas casas desta conta.",
+      "already_configured": "Esta casa já está configurada."
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "Deteção",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "human": "Pessoa",
+              "vehicle": "Veículo",
+              "animal": "Animal",
+              "movement": "Movimento",
+              "person": "Pessoa conhecida"
+            }
+          }
+        }
+      },
+      "recording": {
+        "name": "Gravação",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "recording_ended": "Gravação terminada",
+              "timelapse_ready": "Timelapse pronto",
+              "timelapse_failed": "Timelapse falhou"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "Última deteção"
+      }
+    },
+    "switch": {
+      "monitoring": {
+        "name": "Vigilância"
+      },
+      "notifications_all_day": {
+        "name": "Notificações todo o dia",
+        "state_attributes": {
+          "only_when_nobody_home": {
+            "name": "Só quando não está ninguém em casa"
+          }
+        }
+      }
+    },
+    "select": {
+      "floodlight": {
+        "name": "Holofote",
+        "state": {
+          "auto": "Automático",
+          "on": "Ligado",
+          "off": "Desligado"
+        }
+      },
+      "action_humans": {
+        "name": "Deteção de pessoas",
+        "state": {
+          "ignore": "Ignorar",
+          "record": "Só gravar",
+          "record_and_notify": "Gravar e avisar"
+        }
+      },
+      "action_vehicles": {
+        "name": "Deteção de veículos",
+        "state": {
+          "ignore": "Ignorar",
+          "record": "Só gravar",
+          "record_and_notify": "Gravar e avisar"
+        }
+      },
+      "action_animals": {
+        "name": "Deteção de animais",
+        "state": {
+          "ignore": "Ignorar",
+          "record": "Só gravar",
+          "record_and_notify": "Gravar e avisar"
+        }
+      },
+      "action_movements": {
+        "name": "Deteção de outros movimentos",
+        "state": {
+          "ignore": "Ignorar",
+          "record": "Só gravar",
+          "record_and_notify": "Gravar e avisar"
+        }
+      }
+    },
+    "sensor": {
+      "sd_card": {
+        "name": "Estado do cartão SD",
+        "state": {
+          "missing": "Ausente",
+          "inserted": "Inserido",
+          "formatted": "Formatado",
+          "ready": "Pronto",
+          "defective": "Defeituoso",
+          "incompatible": "Incompatível",
+          "full": "Cheio",
+          "unknown_code": "Código desconhecido"
+        }
+      },
+      "power_supply": {
+        "name": "Alimentação",
+        "state": {
+          "insufficient": "Insuficiente",
+          "correct": "Correta",
+          "unknown_code": "Código desconhecido"
+        }
+      },
+      "wifi_strength": {
+        "name": "Sinal Wi-Fi"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "Em direto"
+      }
+    },
+    "time": {
+      "notifications_from": {
+        "name": "Notificações, das"
+      },
+      "notifications_to": {
+        "name": "Notificações, até às"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Ler definições"
+      },
+      "timelapse": {
+        "name": "Criar timelapse",
+        "state_attributes": {
+          "in_progress": {
+            "name": "Em curso"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timelapse_ready_title": {
+      "message": "Timelapse pronto"
+    },
+    "timelapse_ready": {
+      "message": "O timelapse das últimas 24 horas de **{camera}** está pronto ({size} MB).\n\nEncontra-o em [Multimédia](/media-browser) → Netatmo Cameras → {camera} → Timelapse."
+    },
+    "timelapse_failed_title": {
+      "message": "Timelapse falhou"
+    },
+    "timelapse_failed": {
+      "message": "**{camera}** não entregou o timelapse: {error}.\n\nTente novamente dentro de alguns minutos."
+    },
+    "timelapse_running": {
+      "message": "Já está a ser criado um timelapse desta câmara"
+    }
+  }
+}

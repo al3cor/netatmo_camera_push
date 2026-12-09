@@ -580,3 +580,27 @@ def test_the_camera_video_is_encoded_again_into_a_clean_mp4(tmp_path) -> None:
     head = path.read_bytes()[:4096]
     assert head.find(b"moov") != -1, "the index is at the start: it plays at once"
     assert not list((tmp_path / "saved").glob("*.part")) and not list((tmp_path / "saved").glob("*.clean"))
+
+
+def test_every_language_has_every_text_with_the_same_placeholders() -> None:
+    import json
+    import re
+    from pathlib import Path
+
+    folder = Path(__file__).parent.parent / "custom_components" / "netatmo_camera_push" / "translations"
+
+    def texts(data, prefix=""):
+        for key, value in data.items():
+            if isinstance(value, dict):
+                yield from texts(value, f"{prefix}{key}.")
+            else:
+                yield f"{prefix}{key}", value
+
+    english = dict(texts(json.loads((folder / "en.json").read_text())))
+    languages = sorted(path.stem for path in folder.glob("*.json"))
+    assert len(languages) == 15, languages
+    for path in folder.glob("*.json"):
+        other = dict(texts(json.loads(path.read_text())))
+        assert other.keys() == english.keys(), path.name
+        for key, text in english.items():
+            assert set(re.findall(r"{\w+}", other[key])) == set(re.findall(r"{\w+}", text)), (path.name, key)

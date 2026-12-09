@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Netatmo アカウント",
+        "description": "Netatmo または BTicino アプリ(Home + Security)のアカウント。カメラの通知はアプリのプッシュチャネルで届くため、Webhook や外部 URL は不要です。",
+        "data": {
+          "username": "メールアドレス",
+          "password": "パスワード"
+        }
+      },
+      "select_home": {
+        "title": "ホーム",
+        "description": "複数のホームに Netatmo カメラがあります。追加するホームを選んでください。",
+        "data": {
+          "home_id": "ホーム"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "メールアドレスまたはパスワードが違います。",
+      "cannot_connect": "Netatmo クラウドに接続できません。",
+      "unknown": "予期しないエラー。"
+    },
+    "abort": {
+      "no_cameras": "このアカウントのホームに Netatmo カメラがありません。",
+      "already_configured": "このホームはすでに設定されています。"
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "検知",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "human": "人物",
+              "vehicle": "車両",
+              "animal": "動物",
+              "movement": "動き",
+              "person": "既知の人物"
+            }
+          }
+        }
+      },
+      "recording": {
+        "name": "録画",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "recording_ended": "録画終了",
+              "timelapse_ready": "タイムラプス完成",
+              "timelapse_failed": "タイムラプス失敗"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "最新の検知"
+      }
+    },
+    "switch": {
+      "monitoring": {
+        "name": "監視"
+      },
+      "notifications_all_day": {
+        "name": "終日通知",
+        "state_attributes": {
+          "only_when_nobody_home": {
+            "name": "誰も在宅していないときのみ"
+          }
+        }
+      }
+    },
+    "select": {
+      "floodlight": {
+        "name": "投光器",
+        "state": {
+          "auto": "自動",
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "action_humans": {
+        "name": "人物の検知",
+        "state": {
+          "ignore": "無視",
+          "record": "録画のみ",
+          "record_and_notify": "録画して通知"
+        }
+      },
+      "action_vehicles": {
+        "name": "車両の検知",
+        "state": {
+          "ignore": "無視",
+          "record": "録画のみ",
+          "record_and_notify": "録画して通知"
+        }
+      },
+      "action_animals": {
+        "name": "動物の検知",
+        "state": {
+          "ignore": "無視",
+          "record": "録画のみ",
+          "record_and_notify": "録画して通知"
+        }
+      },
+      "action_movements": {
+        "name": "その他の動きの検知",
+        "state": {
+          "ignore": "無視",
+          "record": "録画のみ",
+          "record_and_notify": "録画して通知"
+        }
+      }
+    },
+    "sensor": {
+      "sd_card": {
+        "name": "SD カードの状態",
+        "state": {
+          "missing": "なし",
+          "inserted": "挿入済み",
+          "formatted": "フォーマット済み",
+          "ready": "準備完了",
+          "defective": "故障",
+          "incompatible": "非対応",
+          "full": "満杯",
+          "unknown_code": "不明なコード"
+        }
+      },
+      "power_supply": {
+        "name": "電源",
+        "state": {
+          "insufficient": "不足",
+          "correct": "正常",
+          "unknown_code": "不明なコード"
+        }
+      },
+      "wifi_strength": {
+        "name": "Wi-Fi 信号"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "ライブ"
+      }
+    },
+    "time": {
+      "notifications_from": {
+        "name": "通知の開始"
+      },
+      "notifications_to": {
+        "name": "通知の終了"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "設定を読み込む"
+      },
+      "timelapse": {
+        "name": "タイムラプスを作成",
+        "state_attributes": {
+          "in_progress": {
+            "name": "処理中"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timelapse_ready_title": {
+      "message": "タイムラプス完成"
+    },
+    "timelapse_ready": {
+      "message": "**{camera}** の過去 24 時間のタイムラプスが完成しました({size} MB)。\n\n[メディア](/media-browser) → Netatmo Cameras → {camera} → Timelapse で開けます。"
+    },
+    "timelapse_failed_title": {
+      "message": "タイムラプス失敗"
+    },
+    "timelapse_failed": {
+      "message": "**{camera}** からタイムラプスを取得できませんでした: {error}。\n\n数分後にもう一度お試しください。"
+    },
+    "timelapse_running": {
+      "message": "このカメラのタイムラプスはすでに作成中です"
+    }
+  }
+}
