@@ -1,0 +1,22 @@
+{
+  "domain": "netatmo_camera_push",
+  "name": "Netatmo Cameras (push)",
+  "codeowners": [
+    "@al3cor"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "media_source",
+    "stream"
+  ],
+  "documentation": "https://github.com/al3cor/netatmo_camera_push",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/al3cor/netatmo_camera_push/issues",
+  "loggers": [
+    "pybticino"
+  ],
+  "requirements": [
+    "pybticino @ git+https://github.com/fedem95/pybticino.git@8f86abd491634a88b7fefdc80e7a32140fcd6d23"
+  ],
+  "version": "0.1.0"
+}

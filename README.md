@@ -1,0 +1,60 @@
+# Netatmo Cameras (push)
+
+Home Assistant integration for the **Netatmo cameras** of the *Home + Security* app (Netatmo / BTicino / Legrand):
+detections with their snapshot, live video, recordings, timelapse, and the camera and home settings of the app.
+
+It listens to the app's own push channel, so it needs **no webhook and no external URL**; the detections arrive in
+real time and the cloud is read only every 30 minutes (about 4 API calls an hour).
+
+It is separate from the BTicino intercom integration on purpose: install only what you use. Both work with the same
+Netatmo account.
+
+> [!NOTE]
+> Not an official Netatmo product. Tested on a **Smart Outdoor Camera (Presence, NOC)**; the indoor cameras
+> (Welcome, Smart Indoor Camera) are recognised but not tested yet. Languages: English, Italian.
+
+## What you get (one device per camera)
+
+| Section | Entities |
+|---|---|
+| Controls | **Monitoring** (switch), **Floodlight** (auto / on / off), **Make timelapse** (button) |
+| Sensors | **Live** (camera: HLS from the camera on the local network, through Netatmo when away), **Last detection** (image) |
+| Events | **Detection** (`human`, `vehicle`, `animal`, `movement`, `person`), **Recording** (`recording_ended`, `timelapse_ready`, `timelapse_failed`) |
+| Configuration | **Fetch settings**, **Notifications all day**, **Notifications, from / until**, **People / Vehicle / Animal / Other movement detection** (Ignore / Record only / Record and notify, as in the app) |
+| Diagnostics | **Power supply**, **Connectivity**, **Wi-Fi signal**, **SD card status**, firmware in the device info |
+
+- **Media**: *Media → Netatmo Cameras → camera* lists the recordings on the SD card (played from the camera) and a
+  **Timelapse** folder.
+- **Timelapse**: the button asks the camera for the timelapse of the last 24 hours (the app's "Last 24h"), saves it
+  in *My media → Netatmo → camera* (the last 10 are kept), and a notification says when it is ready. The camera's file
+  has damaged frames that stop browsers after 2 seconds, so it is encoded again (about 20 s).
+- The detection rules and the notification hours are settings of the **home** for all its cameras of a type, as in
+  the app; a change is written and then read back to confirm it. A change made in the app sends no push: use
+  **Fetch settings**, or wait for the next read.
+
+## Installation (HACS)
+
+1. HACS → three-dot menu → **Custom repositories** → `https://github.com/al3cor/netatmo_camera_push`, type
+   **Integration**.
+2. Download **Netatmo Cameras (push)**, restart Home Assistant.
+3. Settings → Devices & services → Add integration → **Netatmo Cameras (push)**, with the e-mail and password of the
+   Home + Security app; choose the home if there are several.
+
+The password is used only there: the integration keeps the tokens and refreshes them, because Netatmo e-mails the
+account owner at each password login.
+
+### Requirements
+`pybticino` with the Classe 300 EOS work of [fedem95](https://github.com/fedem95/pybticino) (branch `eos-fcm-main`),
+installed by Home Assistant from GitHub, pinned to the tested commit: the same library as the
+[BTicino intercom integration](https://github.com/al3cor/bticino_intercom) of this account.
+
+## Credits
+- [pybticino](https://github.com/k-the-hidden-hero/pybticino) by k-the-hidden-hero (MIT), with the work of
+  [fedem95](https://github.com/fedem95/pybticino): login, API and push channel.
+- The camera's commands (local address, live stream, recordings, timelapse) and the home settings are the ones the
+  Home + Security app uses.
+- The Netatmo icon and logo in `brand/` are the ones Home Assistant publishes for its Netatmo integration
+  (brands.home-assistant.io); Netatmo is a trademark of its owner.
+
+## License
+MIT, see [LICENSE](LICENSE).
