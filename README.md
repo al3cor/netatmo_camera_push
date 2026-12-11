@@ -47,8 +47,11 @@ account owner at each password login.
 
 ### Requirements
 `pybticino` with the Classe 300 EOS work of [fedem95](https://github.com/fedem95/pybticino) (branch `eos-fcm-main`),
-installed by Home Assistant from GitHub, pinned to the tested commit: the same library as the
-[BTicino intercom integration](https://github.com/al3cor/bticino_intercom) of this account.
+pinned to 1.10.2rc3 (commit [8f86abd](https://github.com/fedem95/pybticino/commit/8f86abd491634a88b7fefdc80e7a32140fcd6d23)):
+the same library as the [BTicino intercom integration](https://github.com/al3cor/bticino_intercom) of this account.
+It is not on PyPI, so install it once before adding the integration, from the Home Assistant container:
+`python3 -m uv pip install "pybticino[fcm] @ git+https://github.com/fedem95/pybticino.git@8f86abd491634a88b7fefdc80e7a32140fcd6d23"`.
+A pinned version is not reinstalled at every start, so Home Assistant does not need GitHub to boot (0.2.2).
 
 ## Problems and ideas
 [Open an issue](https://github.com/al3cor/netatmo_camera_push/issues/new/choose) with the camera model, the versions

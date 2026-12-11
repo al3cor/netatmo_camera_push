@@ -16,7 +16,7 @@
     "pybticino"
   ],
   "requirements": [
-    "pybticino@git+https://github.com/fedem95/pybticino.git@8f86abd491634a88b7fefdc80e7a32140fcd6d23"
+    "pybticino==1.10.2rc3"
   ],
-  "version": "0.2.1"
+  "version": "0.2.2"
 }
