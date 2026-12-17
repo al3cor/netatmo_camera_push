@@ -9,6 +9,14 @@ real time and the cloud is read only every 30 minutes (about 4 API calls an hour
 It is separate from the BTicino intercom integration on purpose: install only what you use. Both work with the same
 Netatmo account.
 
+## Related projects
+
+They work together, with the same Netatmo account; install only what you use.
+
+- [BTicino Intercom (Classe 300 EOS, fork al3cor)](https://github.com/al3cor/bticino_intercom): the integration for the intercom, with doorbell and calls, door locks, voicemail and welcome message.
+- [BTicino Intercom Card (Classe 300 EOS, fork al3cor)](https://github.com/al3cor/bticino_ha_extras): the dashboard card, with live video and two-way audio, answering calls and the call history.
+- [Netatmo Cameras (push)](https://github.com/al3cor/netatmo_camera_push) *(this project)*: the integration for the Netatmo cameras of the same home (such as the Smart Outdoor Camera), with detections, live video, recordings and timelapse.
+
 > [!NOTE]
 > Not an official Netatmo product. Tested on a **Smart Outdoor Camera (Presence, NOC)**; the indoor cameras
 > (Welcome, Smart Indoor Camera) are recognised but not tested yet. Languages: the 15 of the BTicino intercom
