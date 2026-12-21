@@ -7,6 +7,13 @@ Il titolo di ogni versione (`## vX.Y.Z (GG/MM/AAAA)`) deve iniziare col nome del
 sezione diventa la descrizione della release su GitHub, che il Marketplace di Home Assistant mostra nella finestra
 dell'aggiornamento. Si scrive per chi usa l'integrazione, in parole semplici.
 
+## v0.2.3 (21/12/2026)
+
+### Migliorato
+- L'integrazione si installa da sola, senza passaggi manuali: usa la versione pubblicata della libreria pybticino.
+  Se usi anche il citofono (bticino_intercom di al3cor), aggiornalo alla 2.0.5.8 prima di riavviare Home Assistant:
+  le due integrazioni devono usare la stessa versione della libreria.
+
 ## v0.2.2 (11/12/2026)
 
 ### Corretto

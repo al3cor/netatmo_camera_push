@@ -16,7 +16,7 @@
     "pybticino"
   ],
   "requirements": [
-    "pybticino==1.10.2rc3"
+    "pybticino==1.10.1"
   ],
-  "version": "0.2.2"
+  "version": "0.2.3"
 }
