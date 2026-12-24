@@ -54,7 +54,7 @@ The password is used only there: the integration keeps the tokens and refreshes 
 account owner at each password login.
 
 ### Requirements
-[pybticino](https://github.com/k-the-hidden-hero/pybticino) pinned to 1.10.1, the released version on PyPI, the same as
+[pybticino](https://github.com/k-the-hidden-hero/pybticino) pinned to 1.11.0, the released version on PyPI, the same as
 the [BTicino intercom integration](https://github.com/al3cor/bticino_intercom) of this account (2.0.5.8 or later): Home Assistant installs it by itself, with no manual step.
 A pinned version is not reinstalled at every start, so Home Assistant boots without internet (0.2.2).
 
