@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install --upgrade pip
-          pip install pytest pytest-asyncio pytest-homeassistant-custom-component av PyTurboJPEG websockets
+          pip install pytest pytest-asyncio pytest-homeassistant-custom-component av PyTurboJPEG websockets "habluetooth<10"
           # The same requirements Home Assistant installs, all from PyPI.
           jq -r '.requirements[]' custom_components/netatmo_camera_push/manifest.json | xargs pip install
       - name: Run tests
