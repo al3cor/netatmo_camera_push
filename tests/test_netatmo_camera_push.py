@@ -8,6 +8,7 @@ import pytest
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pybticino.exceptions import AuthError
@@ -475,6 +476,34 @@ async def test_the_detection_rules_are_on_the_camera_and_the_old_sub_device_goes
     for kind in ("humans", "vehicles", "animals", "movements"):
         assert entities.async_get(_status_entity(hass, "select", f"action_{kind}")).device_id == camera.id
     assert hass.states.get(_status_entity(hass, "select", "action_humans")).name.endswith("People detection")
+
+
+async def _press_restart(hass: HomeAssistant) -> None:
+    await hass.services.async_call(
+        "button", "press", {"entity_id": _status_entity(hass, "button", "restart")}, blocking=True
+    )
+
+
+async def test_restart_sends_the_app_command_through_netatmo(hass: HomeAssistant, aioclient_mock, setup_entry) -> None:
+    aioclient_mock.get("https://vpn.example.test/abc/command/remote_reboot", json={"status": "ok"})
+
+    await _press_restart(hass)
+
+    _method, url, _data, _headers = aioclient_mock.mock_calls[-1]
+    assert url.path == "/abc/command/remote_reboot"
+    assert url.query["mac"] == CAMERA_ID
+
+
+@pytest.mark.parametrize("failure", [{"status": 403}, {"exc": TimeoutError()}])
+async def test_a_refused_restart_is_an_error_without_the_address(
+    hass: HomeAssistant, aioclient_mock, setup_entry, failure
+) -> None:
+    aioclient_mock.get("https://vpn.example.test/abc/command/remote_reboot", **failure)
+
+    with pytest.raises(HomeAssistantError) as error:
+        await _press_restart(hass)
+
+    assert "vpn.example.test" not in str(error.value)
 
 
 async def _press_timelapse(hass: HomeAssistant, tmp_path) -> str:

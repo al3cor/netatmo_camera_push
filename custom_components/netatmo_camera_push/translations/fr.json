@@ -166,6 +166,9 @@
             "name": "En cours"
           }
         }
+      },
+      "restart": {
+        "name": "Redémarrer"
       }
     }
   },

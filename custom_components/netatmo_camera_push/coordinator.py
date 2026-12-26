@@ -11,6 +11,7 @@ import time
 from datetime import timedelta
 from typing import Any
 
+from aiohttp import ClientError
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
@@ -137,6 +138,27 @@ class CameraStatusCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
         home = self.account.homes.get(self.home_id)
         section = (getattr(home, "raw_data", None) or {}).get(camera_type) or {}
         return all(section.get(key) == value for key, value in changes.items())
+
+    async def async_restart(self, camera_id: str) -> None:
+        """Restart a camera with the app's command: <vpn_url>/command/remote_reboot?mac=<id>.
+
+        It goes through Netatmo, as in the app. The addresses given to third-party
+        apps (.../restricted/...) refuse it with a 403. The address is a secret: it
+        stays out of the errors.
+        """
+        vpn_url = (self.data or {}).get(camera_id, {}).get("vpn_url")
+        if not vpn_url:
+            raise HomeAssistantError("The camera is not reachable through Netatmo")
+        session = async_get_clientsession(self.hass)
+        try:
+            async with session.get(
+                f"{vpn_url}/command/remote_reboot", params={"mac": camera_id}, timeout=30
+            ) as response:
+                status = response.status
+        except (ClientError, TimeoutError) as err:
+            raise HomeAssistantError(f"The camera did not answer the restart: {type(err).__name__}") from None
+        if status >= 400:
+            raise HomeAssistantError(f"The camera refused the restart: HTTP {status}")
 
     async def async_set_state(self, camera_id: str, state: dict[str, Any]) -> None:
         """Send a state change to a camera (setstate), then read the status again."""

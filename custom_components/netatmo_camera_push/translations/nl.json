@@ -166,6 +166,9 @@
             "name": "Bezig"
           }
         }
+      },
+      "restart": {
+        "name": "Herstarten"
       }
     }
   },

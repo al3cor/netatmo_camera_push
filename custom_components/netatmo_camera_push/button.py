@@ -1,4 +1,4 @@
-"""The cameras' buttons: read the settings again, make a timelapse.
+"""The cameras' buttons: read the settings again, make a timelapse, restart.
 
 A change made in the app sends no push: without the refresh, Home Assistant sees
 it at the next read, within 30 minutes.
@@ -6,7 +6,7 @@ it at the next read, within 30 minutes.
 
 from __future__ import annotations
 
-from homeassistant.components.button import ButtonEntity
+from homeassistant.components.button import ButtonDeviceClass, ButtonEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
@@ -26,7 +26,11 @@ async def async_setup_entry(
     async_add_entities(
         button
         for camera_id in status.cameras
-        for button in (RefreshButton(status, camera_id), TimelapseButton(status, camera_id))
+        for button in (
+            RefreshButton(status, camera_id),
+            TimelapseButton(status, camera_id),
+            RestartButton(status, camera_id),
+        )
     )
 
 
@@ -92,3 +96,24 @@ class TimelapseButton(CameraStatusEntity, ButtonEntity):
         finally:
             self._running = False
             self.async_write_ha_state()
+
+
+class RestartButton(CameraStatusEntity, ButtonEntity):
+    """Restart the camera, as the app's "Restart" does."""
+
+    _attr_device_class = ButtonDeviceClass.RESTART
+    _attr_translation_key = "restart"
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, coordinator, camera_id: str) -> None:
+        """Initialize for one camera."""
+        super().__init__(coordinator, camera_id, "restart")
+
+    @property
+    def available(self) -> bool:
+        """Available while the camera is online and reachable through Netatmo."""
+        return super().available and bool(self.status.get("vpn_url")) and self.coordinator.is_online(self._camera_id)
+
+    async def async_press(self) -> None:
+        """Restart the camera."""
+        await self.coordinator.async_restart(self._camera_id)
