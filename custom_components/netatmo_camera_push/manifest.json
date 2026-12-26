@@ -18,5 +18,5 @@
   "requirements": [
     "pybticino==1.11.0"
   ],
-  "version": "0.2.3"
+  "version": "0.2.4"
 }

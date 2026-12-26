@@ -7,6 +7,12 @@ Il titolo di ogni versione (`## vX.Y.Z (GG/MM/AAAA)`) deve iniziare col nome del
 sezione diventa la descrizione della release su GitHub, che il Marketplace di Home Assistant mostra nella finestra
 dell'aggiornamento. Si scrive per chi usa l'integrazione, in parole semplici.
 
+## v0.2.4 (26/12/2026)
+
+### Novità
+- Pulsante **Riavvia** per ogni telecamera, come nell'app Home + Security. La telecamera resta fuori rete per circa
+  mezzo minuto. Utile quando si collega a un punto Wi-Fi lontano e il video dal vivo si blocca.
+
 ## v0.2.3 (24/12/2026)
 
 ### Migliorato

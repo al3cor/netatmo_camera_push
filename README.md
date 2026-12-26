@@ -30,7 +30,7 @@ They work together, with the same Netatmo account; install only what you use.
 | Controls | **Monitoring** (switch), **Floodlight** (auto / on / off), **Make timelapse** (button) |
 | Sensors | **Live** (camera: HLS from the camera on the local network, through Netatmo when away), **Last detection** (image) |
 | Events | **Detection** (`human`, `vehicle`, `animal`, `movement`, `person`), **Recording** (`recording_ended`, `timelapse_ready`, `timelapse_failed`) |
-| Configuration | **Fetch settings**, **Notifications all day**, **Notifications, from / until**, **People / Vehicle / Animal / Other movement detection** (Ignore / Record only / Record and notify, as in the app) |
+| Configuration | **Fetch settings**, **Restart** (button), **Notifications all day**, **Notifications, from / until**, **People / Vehicle / Animal / Other movement detection** (Ignore / Record only / Record and notify, as in the app) |
 | Diagnostics | **Power supply**, **Connectivity**, **Wi-Fi signal**, **SD card status**, firmware in the device info |
 
 - **Media**: *Media → Netatmo Cameras → camera* lists the recordings on the SD card (played from the camera) and a
@@ -38,6 +38,8 @@ They work together, with the same Netatmo account; install only what you use.
 - **Timelapse**: the button asks the camera for the timelapse of the last 24 hours (the app's "Last 24h"), saves it
   in *My media → Netatmo → camera* (the last 10 are kept), and a notification says when it is ready. The camera's file
   has damaged frames that stop browsers after 2 seconds, so it is encoded again (about 20 s).
+- **Restart**: restarts the camera as the app does; it is offline for about half a minute. Useful when it stays on a far
+  Wi-Fi access point.
 - The detection rules and the notification hours are settings of the **home** for all its cameras of a type, as in
   the app; a change is written and then read back to confirm it. A change made in the app sends no push: use
   **Fetch settings**, or wait for the next read.
